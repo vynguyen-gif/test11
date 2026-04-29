@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1. Khái niệm cân bằng hóa học</title>
+    <meta name="description" content="Bài giảng tương tác: Khái niệm cân bằng hóa học, phản ứng thuận nghịch và nguyên lí Le Chatelier.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <h1>Chương 1. Cân Bằng Hóa Học</h1>
+            <h2>Bài 1. Khái niệm về cân bằng hóa học</h2>
+        </div>
+    </header>
+
+    <nav class="sticky-nav">
+        <div class="container nav-container">
+            <a href="#khoi-dong" class="nav-link">1. Khởi động</a>
+            <a href="#hinh-thanh-kien-thuc" class="nav-link">2. Hình thành kiến thức mới</a>
+            <a href="#luyen-tap" class="nav-link">3. Luyện tập</a>
+            <a href="#van-dung" class="nav-link">4. Vận dụng</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- 1. KHỞI ĐỘNG -->
+        <section id="khoi-dong" class="lesson-section">
+            <div class="section-header">
+                <span class="section-icon">🚀</span>
+                <h3>I. Khởi động</h3>
+            </div>
+            <div class="content-box">
+                <p>Trong tự nhiên và trong hóa học, có những quá trình chỉ xảy ra theo một chiều, nhưng cũng có những quá trình có thể đảo ngược. Hãy cùng xem xét hai ví dụ sau:</p>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h4>Phản ứng đốt cháy</h4>
+                        <p>Khi đốt cháy khí methane (CH₄) trong oxygen (O₂):</p>
+                        <p class="formula">CH₄ + 2O₂ ➔ CO₂ + 2H₂O</p>
+                        <p>Phản ứng này chỉ xảy ra theo một chiều (tạo ra carbon dioxide và hơi nước), không thể tự đảo ngược.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Phản ứng tổng hợp</h4>
+                        <p>Phản ứng tổng hợp ammonia (NH₃) từ nitrogen (N₂) và hydrogen (H₂):</p>
+                        <p class="formula">N₂ + 3H₂ ⇌ 2NH₃</p>
+                        <p>Phản ứng này có thể xảy ra theo cả hai chiều. Vậy trạng thái "cân bằng" của nó là gì? Chúng ta sẽ cùng tìm hiểu ngay sau đây!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. HÌNH THÀNH KIẾN THỨC MỚI -->
+        <section id="hinh-thanh-kien-thuc" class="lesson-section">
+            <div class="section-header">
+                <span class="section-icon">📖</span>
+                <h3>II. Hình thành kiến thức mới</h3>
+            </div>
+            
+            <div class="content-box">
+                <h4>1. Trạng thái cân bằng và Hằng số cân bằng (Kc)</h4>
+                <p><strong>Trạng thái cân bằng</strong> của phản ứng thuận nghịch là trạng thái mà tại đó tốc độ phản ứng thuận bằng tốc độ phản ứng nghịch (v<sub>t</sub> = v<sub>n</sub>). Đây là một trạng thái cân bằng động.</p>
+                
+                <div class="highlight-box">
+                    <p>Xét phản ứng tổng quát: <strong>aA + bB ⇌ cC + dD</strong></p>
+                    <p>Hằng số cân bằng (Kc):</p>
+                    <p class="formula large">Kc = ([C]<sup>c</sup> . [D]<sup>d</sup>) / ([A]<sup>a</sup> . [B]<sup>b</sup>)</p>
+                    <p><em>Trong đó: [A], [B], [C], [D] là nồng độ mol ở trạng thái cân bằng. Không tính nồng độ chất rắn vào biểu thức.</em></p>
+                </div>
+            </div>
+
+            <div class="content-box simulation-container">
+                <h4>2. Mô phỏng tương tác ảo: Nguyên lí Le Chatelier</h4>
+                <p><strong>Sự chuyển dịch cân bằng:</strong> Khi tác động lên hệ đang ở trạng thái cân bằng (thay đổi nồng độ, nhiệt độ, áp suất), cân bằng sẽ chuyển dịch theo chiều làm giảm tác động đó.</p>
+                
+                <div class="experiment-app">
+                    <div class="exp-header">
+                        <h5>Thí nghiệm ảo: Ảnh hưởng của nhiệt độ đến cân bằng</h5>
+                        <p class="formula text-center">2NO₂ (màu nâu đỏ) ⇌ N₂O₄ (không màu) &nbsp; | &nbsp; Phản ứng tỏa nhiệt (∆H &lt; 0)</p>
+                    </div>
+                    <div class="exp-body">
+                        <div class="tube-container">
+                            <div id="test-tube" class="test-tube">
+                                <div id="gas-color" class="gas"></div>
+                                <canvas id="particle-canvas" width="120" height="300"></canvas>
+                            </div>
+                            <div class="temp-indicator">
+                                Nhiệt độ: <span id="temp-value">25</span>°C
+                            </div>
+                        </div>
+                        <div class="controls">
+                            <label for="temp-slider">Điều chỉnh nhiệt độ:</label>
+                            <input type="range" id="temp-slider" min="-20" max="100" value="25" step="1">
+                            <div class="slider-labels">
+                                <span>Lạnh (-20°C)</span>
+                                <span>Nóng (100°C)</span>
+                            </div>
+                            <div id="exp-explanation" class="explanation-box">
+                                Kéo thanh trượt để xem sự thay đổi màu sắc và sự chuyển dịch cân bằng.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LUYỆN TẬP -->
+        <section id="luyen-tap" class="lesson-section">
+            <div class="section-header">
+                <span class="section-icon">✍️</span>
+                <h3>III. Luyện tập</h3>
+            </div>
+            <div class="content-box">
+                <p>Hãy hoàn thành các bài tập nhỏ dưới đây để củng cố kiến thức:</p>
+                
+                <div class="quiz-item">
+                    <p><strong>Câu 1:</strong> Biểu thức hằng số cân bằng (Kc) cho phản ứng N₂ + 3H₂ ⇌ 2NH₃ là:</p>
+                    <div class="options">
+                        <button class="btn-option" onclick="checkAnswer(this, false)">A. Kc = [N₂].[H₂]³ / [NH₃]²</button>
+                        <button class="btn-option" onclick="checkAnswer(this, true)">B. Kc = [NH₃]² / ([N₂].[H₂]³)</button>
+                        <button class="btn-option" onclick="checkAnswer(this, false)">C. Kc = [NH₃] / ([N₂].[H₂])</button>
+                    </div>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <div class="quiz-item mt-4">
+                    <p><strong>Câu 2:</strong> Xét phản ứng tổng hợp ammonia (tỏa nhiệt). Khi tăng nhiệt độ, cân bằng sẽ chuyển dịch theo chiều nào?</p>
+                    <div class="options">
+                        <button class="btn-option" onclick="checkAnswer(this, false)">A. Chiều thuận (Tạo thêm NH₃)</button>
+                        <button class="btn-option" onclick="checkAnswer(this, true)">B. Chiều nghịch (Tạo thêm N₂ và H₂)</button>
+                        <button class="btn-option" onclick="checkAnswer(this, false)">C. Không chuyển dịch</button>
+                    </div>
+                    <div class="feedback hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. VẬN DỤNG -->
+        <section id="van-dung" class="lesson-section">
+            <div class="section-header">
+                <span class="section-icon">🌟</span>
+                <h3>IV. Vận dụng</h3>
+            </div>
+            <div class="content-box application-box">
+                <div class="app-content">
+                    <h4>Ứng dụng trong công nghiệp: Quy trình Haber-Bosch</h4>
+                    <p>Trong công nghiệp hóa chất, ammonia (NH₃) được sản xuất từ nitrogen và hydrogen:</p>
+                    <p class="formula">N₂ + 3H₂ ⇌ 2NH₃</p>
+                    <p>Để tối ưu hóa năng suất, các kĩ sư đã áp dụng nguyên lí Le Chatelier như sau:</p>
+                    <ul class="feature-list">
+                        <li><strong>Nhiệt độ:</strong> Giảm nhiệt độ sẽ làm tăng hiệu suất (do phản ứng thuận tỏa nhiệt), nhưng nếu quá thấp tốc độ phản ứng sẽ rất chậm. Thực tế duy trì ở ~400 - 500°C.</li>
+                        <li><strong>Áp suất:</strong> Tăng áp suất chung của hệ (khoảng 200 bar) vì phản ứng thuận làm giảm tổng số mol khí.</li>
+                        <li><strong>Xúc tác:</strong> Dùng bột sắt kim loại có trộn oxide (Al₂O₃, K₂O) để phản ứng nhanh đạt tới trạng thái cân bằng. (Lưu ý: Xúc tác không làm chuyển dịch cân bằng).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Thiết kế cho bài giảng điện tử Hóa Học 11 | Đáp ứng chuẩn Thông tư 5512 | Nội dung chuẩn IUPAC 2018</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
